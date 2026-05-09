@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Game 🎮</title>
+<link href="style.css" rel="stylesheet">
+
+  
+</head>
+<body>
+<div class="container">
+
+  <!-- START SCREEN -->
+  <div class="screen active" id="startScreen">
+    <div class="start-card">
+      <span class="game-icon">🎮</span>
+      <h1>Quiz <span>Game</span></h1>
+      <p>Test your knowledge with 10 questions across web development. Can you get a perfect score?</p>
+      <div class="info-row">
+        <div class="info-chip">❓ <span>10</span> Questions</div>
+        <div class="info-chip">⏱️ <span>15s</span> Per Question</div>
+        <div class="info-chip">🏆 <span>10</span> Points Each</div>
+      </div>
+      <button class="btn btn-primary" onclick="startQuiz()" style="width:100%;font-size:1.1rem;padding:1rem;">
+        Start Game →
+      </button>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div class="screen" id="quizScreen">
+    <div class="quiz-header">
+      <div class="q-counter">Question <span id="qNum">1</span> of 10</div>
+      <div class="timer-wrap">
+        <div class="timer-circle">
+          <svg width="48" height="48" viewBox="0 0 48 48">
+            <circle cx="24" cy="24" r="20"/>
+            <circle class="progress" id="timerCircle" cx="24" cy="24" r="20"/>
+          </svg>
+          <div class="timer-num" id="timerNum">15</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+
+    <div class="question-card">
+      <p class="q-category" id="qCategory">General Knowledge</p>
+      <p class="q-text" id="qText">Question loads here...</p>
+    </div>
+
+    <div class="options" id="optionsGrid"></div>
+
+    <div class="score-bar" style="margin-top:1rem;">
+      <div class="score-item"><div class="dot dot-green"></div> Correct: <strong id="correctCount">0</strong></div>
+      <div class="score-item">Score: <strong id="liveScore">0</strong></div>
+      <div class="score-item"><div class="dot dot-red"></div> Wrong: <strong id="wrongCount">0</strong></div>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div class="screen" id="resultScreen">
+    <div class="result-card">
+      <span class="result-emoji" id="resultEmoji">🏆</span>
+      <h2 class="result-title" id="resultTitle">Amazing!</h2>
+      <p class="result-sub" id="resultSub">You crushed it!</p>
+      <div class="score-circle">
+        <div class="score-big" id="finalScore">0</div>
+        <div class="score-label">out of 100</div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-val green-text" id="resCorrect">0</div>
+          <div class="stat-lbl">✅ Correct</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val red-text" id="resWrong">0</div>
+          <div class="stat-lbl">❌ Wrong</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val yellow-text" id="resTime">0s</div>
+          <div class="stat-lbl">⏱️ Time</div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="restartQuiz()">Play Again 🔄</button>
+        <button class="btn btn-outline" onclick="showStart()">Home 🏠</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
